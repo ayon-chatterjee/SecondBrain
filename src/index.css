@@ -1,0 +1,470 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #faf6ef;
+  --accent: #c96f3f;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  /* subtle warm paper grain */
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(201, 111, 63, 0.035), transparent 42%),
+    radial-gradient(circle at 85% 8%, rgba(201, 111, 63, 0.03), transparent 38%);
+  background-attachment: fixed;
+  color: #3a352e;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Thin, warm scrollbars */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ddd0bd;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #cbbca4;
+  background-clip: content-box;
+}
+
+/* Focus rings in the accent color */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease both;
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-slide-in-right {
+  animation: slide-in-right 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.animate-pulse-soft {
+  animation: pulse-soft 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #efe7d8 25%, #f6f0e5 50%, #efe7d8 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* Rendered-markdown ("prose") styling — warm, readable, book-like */
+.prose-note {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: #35302a;
+}
+.prose-note h1,
+.prose-note h2,
+.prose-note h3,
+.prose-note h4 {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  color: #2c2822;
+  line-height: 1.25;
+  margin-top: 1.8em;
+  margin-bottom: 0.5em;
+}
+.prose-note h1 {
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+}
+.prose-note h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+}
+.prose-note h3 {
+  font-size: 1.2rem;
+}
+.prose-note p {
+  margin: 0.9em 0;
+}
+.prose-note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 111, 63, 0.35);
+  text-underline-offset: 2px;
+}
+.prose-note a:hover {
+  text-decoration-color: var(--accent);
+}
+.prose-note ul,
+.prose-note ol {
+  margin: 0.9em 0;
+  padding-left: 1.4em;
+}
+.prose-note li {
+  margin: 0.35em 0;
+}
+.prose-note blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1em;
+  margin: 1.2em 0;
+  color: #6b6459;
+  font-style: italic;
+}
+.prose-note code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.88em;
+  background: #f0e8da;
+  padding: 0.12em 0.4em;
+  border-radius: 5px;
+}
+.prose-note pre {
+  background: #2c2822;
+  color: #f3ebdd;
+  padding: 1em 1.2em;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin: 1.2em 0;
+}
+.prose-note pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.prose-note img {
+  border-radius: 12px;
+  margin: 1.2em 0;
+  max-width: 100%;
+  box-shadow: 0 2px 4px rgba(58, 53, 46, 0.05), 0 12px 32px rgba(58, 53, 46, 0.09);
+}
+.prose-note hr {
+  border: none;
+  border-top: 1px solid #e6dccb;
+  margin: 2em 0;
+}
+/* ---- Milkdown Crepe theming to match the warm paper look ---- */
+.crepe-wrap {
+  --crepe-color-background: transparent;
+  --crepe-color-on-background: #35302a;
+  --crepe-color-surface: #ffffff;
+  --crepe-color-surface-low: #faf6ef;
+  --crepe-color-on-surface: #35302a;
+  --crepe-color-on-surface-variant: #6b6459;
+  --crepe-color-outline: #ece3d5;
+  --crepe-color-primary: #c96f3f;
+  --crepe-color-secondary: #f0d9c8;
+  --crepe-color-on-secondary: #b85f31;
+  --crepe-color-inverse: #2c2822;
+  --crepe-color-on-inverse: #faf6ef;
+  --crepe-color-inline-code: #b85f31;
+  --crepe-color-error: #a5352f;
+  --crepe-color-hover: #f3ebdd;
+  --crepe-color-selected: #f0d9c8;
+  --crepe-color-inline-area: #f3ebdd;
+  --crepe-font-title: "Newsreader", Georgia, serif;
+  --crepe-font-default: "Newsreader", Georgia, serif;
+  --crepe-font-code: ui-monospace, "SF Mono", Menlo, monospace;
+  --crepe-shadow-1: 0 1px 3px rgba(58, 53, 46, 0.08);
+  --crepe-shadow-2: 0 4px 16px rgba(58, 53, 46, 0.12);
+}
+.crepe-wrap .milkdown {
+  background: transparent;
+}
+.crepe-wrap .milkdown .ProseMirror {
+  padding: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: #35302a;
+}
+.crepe-wrap .milkdown .ProseMirror h1,
+.crepe-wrap .milkdown .ProseMirror h2,
+.crepe-wrap .milkdown .ProseMirror h3 {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  color: #2c2822;
+  letter-spacing: -0.01em;
+}
+.crepe-wrap .milkdown .ProseMirror a {
+  color: var(--accent);
+}
+
+/* internal wikilink pill */
+.prose-note .wikilink {
+  color: var(--accent);
+  background: rgba(201, 111, 63, 0.09);
+  padding: 0.06em 0.4em;
+  border-radius: 6px;
+  text-decoration: none;
+  font-family: "Inter", sans-serif;
+  font-size: 0.92em;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.prose-note .wikilink:hover {
+  background: rgba(201, 111, 63, 0.18);
+}
+.prose-note .wikilink-missing {
+  color: #a2988a;
+  background: rgba(154, 146, 133, 0.12);
+  cursor: default;
+}
+
+/* Heading anchors: leave room so smooth-scroll targets aren't cut off. */
+.prose-note h1,
+.prose-note h2,
+.prose-note h3,
+.prose-note h4,
+.prose-note h5,
+.prose-note h6 {
+  scroll-margin-top: 1.5rem;
+}
+
+/* ---- Callouts ([!note] / [!tip] / [!warning] / [!important]) ---- */
+.prose-note .callout {
+  margin: 1.3em 0;
+  border-radius: 12px;
+  border: 1px solid;
+  padding: 0.85em 1.1em;
+  font-family: "Inter", sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+.prose-note .callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+}
+.prose-note .callout-title svg {
+  flex-shrink: 0;
+}
+.prose-note .callout-body {
+  margin-top: 0.4em;
+  color: #4a443b;
+}
+.prose-note .callout-body p:first-child {
+  margin-top: 0;
+}
+.prose-note .callout-body p:last-child {
+  margin-bottom: 0;
+}
+.prose-note .callout-note {
+  background: rgba(63, 127, 201, 0.07);
+  border-color: rgba(63, 127, 201, 0.3);
+}
+.prose-note .callout-note .callout-title {
+  color: #2f6299;
+}
+.prose-note .callout-tip {
+  background: rgba(47, 107, 69, 0.08);
+  border-color: rgba(47, 107, 69, 0.3);
+}
+.prose-note .callout-tip .callout-title {
+  color: #2f6b45;
+}
+.prose-note .callout-warning {
+  background: rgba(201, 111, 63, 0.09);
+  border-color: rgba(201, 111, 63, 0.32);
+}
+.prose-note .callout-warning .callout-title {
+  color: #b85f31;
+}
+.prose-note .callout-important {
+  background: rgba(165, 53, 47, 0.08);
+  border-color: rgba(165, 53, 47, 0.3);
+}
+.prose-note .callout-important .callout-title {
+  color: #a5352f;
+}
+
+/* ---- Embeds / transclusion (![[Note]]) ---- */
+.prose-note .embed {
+  margin: 1.3em 0;
+  border: 1px solid #e6dccb;
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: rgba(201, 111, 63, 0.035);
+  padding: 0.4em 1.1em 0.6em;
+}
+.prose-note .embed-loading {
+  color: #8a8072;
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  padding: 0.6em 0;
+}
+.prose-note .embed-note {
+  color: #8a8072;
+  font-family: "Inter", sans-serif;
+  font-size: 0.88rem;
+  padding: 0.5em 0;
+  font-style: italic;
+}
+.prose-note .embed-missing {
+  border-left-color: #c9bda9;
+  background: rgba(154, 146, 133, 0.06);
+}
+.prose-note .embed-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75em;
+  padding: 0.3em 0;
+  border-bottom: 1px solid #ece3d5;
+  margin-bottom: 0.3em;
+}
+.prose-note .embed-title {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #6b6459;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.prose-note .embed-open {
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.prose-note .embed-open:hover {
+  text-decoration: underline;
+}
+.prose-note .embed-body {
+  font-size: 0.98em;
+}
+.prose-note .embed-body > *:first-child {
+  margin-top: 0.2em;
+}
+
+/* ---- Code highlighting (highlight.js, warm-adjusted on the dark block) ---- */
+.prose-note pre code.hljs,
+.prose-note pre code {
+  display: block;
+}
+.prose-note .hljs {
+  color: #e8dcc8;
+  background: transparent;
+}
+.prose-note .hljs-comment,
+.prose-note .hljs-quote {
+  color: #8f8574;
+  font-style: italic;
+}
+.prose-note .hljs-keyword,
+.prose-note .hljs-selector-tag,
+.prose-note .hljs-literal,
+.prose-note .hljs-doctag,
+.prose-note .hljs-name {
+  color: #e08a5b;
+}
+.prose-note .hljs-string,
+.prose-note .hljs-regexp,
+.prose-note .hljs-addition,
+.prose-note .hljs-attribute,
+.prose-note .hljs-meta .hljs-string {
+  color: #b5c98a;
+}
+.prose-note .hljs-number,
+.prose-note .hljs-symbol,
+.prose-note .hljs-bullet,
+.prose-note .hljs-link {
+  color: #e6b96a;
+}
+.prose-note .hljs-title,
+.prose-note .hljs-section,
+.prose-note .hljs-title.function_ {
+  color: #7fb4d8;
+}
+.prose-note .hljs-type,
+.prose-note .hljs-class .hljs-title,
+.prose-note .hljs-built_in,
+.prose-note .hljs-builtin-name {
+  color: #d9a441;
+}
+.prose-note .hljs-attr,
+.prose-note .hljs-variable,
+.prose-note .hljs-template-variable,
+.prose-note .hljs-property {
+  color: #e0c99a;
+}
+.prose-note .hljs-tag {
+  color: #a8a091;
+}
+.prose-note .hljs-emphasis {
+  font-style: italic;
+}
+.prose-note .hljs-strong {
+  font-weight: 700;
+}

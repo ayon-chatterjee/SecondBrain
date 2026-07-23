@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta property="og:title" content="Explaining the Zettelkasten method - ChatGPT" />
+  <title>ChatGPT</title>
+</head>
+<body>
+  <div id="__next"></div>
+  <script id="__NEXT_DATA__" type="application/json">
+{
+  "props": {
+    "pageProps": {
+      "sharedConversationId": "abc-123",
+      "serverResponse": {
+        "data": {
+          "title": "Explaining the Zettelkasten method",
+          "default_model_slug": "gpt-4o",
+          "mapping": {
+            "root": { "id": "root", "message": null, "parent": null, "children": ["m1"] },
+            "m1": {
+              "id": "m1",
+              "message": {
+                "author": { "role": "user" },
+                "content": { "content_type": "text", "parts": ["What is the Zettelkasten method and who invented it?"] }
+              },
+              "parent": "root",
+              "children": ["m2"]
+            },
+            "m2": {
+              "id": "m2",
+              "message": {
+                "author": { "role": "assistant" },
+                "content": { "content_type": "text", "parts": ["The Zettelkasten method is a note-taking and knowledge-management system built on small, atomic notes that are densely linked to one another. It was popularized by the German sociologist Niklas Luhmann, who used it to write over 70 books.\n\nHere is a tiny shell example to start one:\n\n```bash\nmkdir zettelkasten && cd zettelkasten\n```"] }
+              },
+              "parent": "m1",
+              "children": ["m3"]
+            },
+            "m3": {
+              "id": "m3",
+              "message": {
+                "author": { "role": "user" },
+                "content": { "content_type": "text", "parts": ["How is it different from just using folders?"] }
+              },
+              "parent": "m2",
+              "children": ["m4"]
+            },
+            "m4": {
+              "id": "m4",
+              "message": {
+                "author": { "role": "assistant" },
+                "content": { "content_type": "text", "parts": ["Folders force a strict hierarchy, so each note lives in exactly one place. In a Zettelkasten, structure emerges from links between notes instead of from a folder tree, so one idea can connect to many contexts at once."] }
+              },
+              "parent": "m3",
+              "children": []
+            }
+          }
+        }
+      }
+    }
+  }
+}
+  </script>
+</body>
+</html>
